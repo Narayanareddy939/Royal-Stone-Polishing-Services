@@ -22,7 +22,7 @@ export default function FloatingWhatsApp() {
           onClick={() => openWhatsAppMessage(GENERAL_MESSAGE)}
           aria-label="Chat with us on WhatsApp"
           data-testid="floating-whatsapp-btn"
-          className="group fixed bottom-5 right-5 z-[60] flex h-14 items-center gap-2 rounded-full bg-[#25D366] pl-4 pr-4 text-[#0F1110] shadow-[0_14px_40px_-12px_rgba(0,0,0,0.5)] sm:bottom-8 sm:right-8"
+          className="group fixed bottom-5 right-5 z-[60] flex h-14 items-center gap-2 rounded-full bg-[#25D366] pl-4 pr-4 text-[#252925] shadow-[0_14px_40px_-12px_rgba(0,0,0,0.5)] sm:bottom-8 sm:right-8"
         >
           <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.4s]" />
           <WhatsAppIcon className="relative h-6 w-6" />

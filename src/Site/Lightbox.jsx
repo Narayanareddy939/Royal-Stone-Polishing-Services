@@ -34,10 +34,10 @@ export default function Lightbox({ items, index, setIndex }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] flex flex-col bg-[#0F1110]/95 text-[#F7F5F0] backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex flex-col bg-[#252925]/95 text-[#F5F2EC] backdrop-blur-md"
         >
           <div className="flex items-center justify-between px-5 py-4 sm:px-8">
-            <span className="text-xs uppercase tracking-[0.24em] text-[#D8BE8A]">{item.category} · {index + 1}/{items.length}</span>
+            <span className="text-xs uppercase tracking-[0.24em] text-[#C8856D]">{item.category} · {index + 1}/{items.length}</span>
             <button onClick={() => setIndex(null)} aria-label="Close" data-testid="lightbox-close-btn" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 hover:bg-white/10"><X className="h-5 w-5" /></button>
           </div>
           <div className="relative flex flex-1 items-center justify-center px-4 sm:px-20">
@@ -60,7 +60,7 @@ export default function Lightbox({ items, index, setIndex }) {
             <p className="f-serif text-2xl">{item.title}</p>
             <div className="flex gap-2">
               <button onClick={() => step(-1)} aria-label="Previous" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 sm:hidden"><ChevronLeft /></button>
-              <button onClick={() => openWhatsApp(`${item.category} polishing (like the "${item.title}" photo)`)} data-testid="lightbox-whatsapp-btn" className="inline-flex items-center gap-2 rounded-full bg-[#B99A62] px-5 py-3 text-sm font-semibold text-[#171918]">
+              <button onClick={() => openWhatsApp(`${item.category} polishing (like the "${item.title}" photo)`)} data-testid="lightbox-whatsapp-btn" className="inline-flex items-center gap-2 rounded-full bg-[#A85D45] px-5 py-3 text-sm font-semibold text-white">
                 <WhatsAppIcon className="h-4 w-4" /> Enquire about this finish
               </button>
               <button onClick={() => step(1)} aria-label="Next" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 sm:hidden"><ChevronRight /></button>

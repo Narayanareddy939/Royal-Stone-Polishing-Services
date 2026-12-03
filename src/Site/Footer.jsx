@@ -1,68 +1,48 @@
-import { ArrowUp, ArrowUpRight, Facebook, Youtube } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
-import { SocialLink, InstagramIcon, WhatsAppIcon } from "./Socialicons";
-import { NAV, BUSINESS, MAPS_DIRECTIONS, MARBLE_SERVICES, CLEANING_SERVICES } from "../data/site";
-import { scrollToId } from "../lib/scroll";
-
-const FOOTER_SERVICES = [...MARBLE_SERVICES, ...CLEANING_SERVICES];
+import { BUSINESS, MAPS_DIRECTIONS, MARBLE_SERVICES, NAV } from "../data/site";
 
 export default function Footer() {
   return (
-    <footer data-testid="site-footer" className="relative overflow-hidden bg-[#0F1110] px-4 pb-8 pt-16 text-[#F7F5F0] sm:px-6 lg:px-8 lg:pt-20">
-      <div className="mx-auto max-w-[1680px]">
-        <div className="mb-12 grid gap-5 rounded-3xl border border-[#B99A62]/30 bg-[linear-gradient(120deg,rgba(185,154,98,0.14),rgba(247,245,240,0.025))] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+    <footer data-testid="site-footer" className="bg-[#252925] px-5 pb-6 pt-12 text-white sm:px-7 sm:pt-14 lg:px-8">
+      <div className="w-full">
+        <div className="grid gap-10 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.2fr_1fr] lg:gap-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8BE8A]">Stone care, made simple</p>
-            <h2 className="f-serif mt-3 text-3xl leading-tight sm:text-4xl">Ready to bring back your floor’s shine?</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-300">Tell us about your marble or stone floor and get a free estimate from our team.</p>
+            <Link to="/" aria-label={`${BUSINESS.name} home`}><Logo /></Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
+              Professional marble and stone polishing services in Hyderabad, Telangana.
+            </p>
           </div>
-          <a href={`https://wa.me/${BUSINESS.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Request a free estimate on WhatsApp" data-testid="footer-estimate-cta" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#B99A62] px-6 text-sm font-semibold text-[#171918] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#D8BE8A]">
-            Get a free estimate <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-3">
-            <Logo />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-zinc-400">Marble polishing, Italian marble polishing, Kota stone and granite floor polishing, marble restoration and deep cleaning in Hyderabad.</p>
-            <div className="mt-6 flex gap-3">
-              <SocialLink href={BUSINESS.instagram} label="Instagram" testid="footer-instagram-link"><InstagramIcon /></SocialLink>
-              <SocialLink href={`https://wa.me/${BUSINESS.whatsapp}`} label="WhatsApp" testid="footer-whatsapp-link"><WhatsAppIcon /></SocialLink>
-              <span role="img" aria-label="Facebook icon; profile link not provided" title="Facebook profile link not provided" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 text-zinc-400"><Facebook className="h-5 w-5" /></span>
-              <span role="img" aria-label="YouTube icon; profile link not provided" title="YouTube profile link not provided" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 text-zinc-400"><Youtube className="h-5 w-5" /></span>
-            </div>
-            <p className="mt-3 text-xs text-zinc-500">Follow us on Instagram or get in touch on WhatsApp.</p>
-          </div>
-          <nav className="lg:col-span-2" aria-label="Footer">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#D8BE8A]">Explore</p>
-            <ul className="mt-5 grid grid-cols-2 gap-3 text-sm lg:grid-cols-1">
-              {[...NAV, { id: "areas", label: "Service Areas" }].map((n) => (
-                <li key={n.id}><a href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }} data-testid={`footer-link-${n.id}`} className="text-zinc-300 transition-colors hover:text-[#D8BE8A]">{n.label}</a></li>
+          <nav aria-label="Footer navigation">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9A08B]">Quick Links</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+              {NAV.map((item) => <li key={item.id}><Link to={item.path} className="transition-colors hover:text-white">{item.label}</Link></li>)}
+            </ul>
+          </nav>
+          <nav aria-label="Footer services">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9A08B]">Services</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+              {MARBLE_SERVICES.map((service) => (
+                <li key={service.id}><Link to={`/services/${service.id}`} className="transition-colors hover:text-white">{service.title}</Link></li>
               ))}
             </ul>
           </nav>
-          <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#D8BE8A]">Services</p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs leading-snug">
-              {FOOTER_SERVICES.map((service) => (
-                <li key={service.id}>
-                  <a href="#services" onClick={(event) => { event.preventDefault(); scrollToId("services"); }} data-testid={`footer-service-${service.id}`} className="text-zinc-300 transition-colors hover:text-[#D8BE8A]">
-                    {service.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="text-sm lg:col-span-3">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#D8BE8A]">Visit &amp; call</p>
-            <address className="mt-5 not-italic leading-relaxed text-zinc-300">{BUSINESS.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</address>
-            <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[#D8BE8A] hover:underline" data-testid="footer-directions-link">Get directions</a>
-            <a href={`tel:${BUSINESS.phoneTel}`} className="mt-4 block f-serif text-3xl hover:text-[#D8BE8A]" data-testid="footer-phone-link">{BUSINESS.phoneDisplay}</a>
-          </div>
+          <address className="not-italic">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9A08B]">Visit &amp; Call</h2>
+            <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener noreferrer" className="mt-4 flex gap-2 text-sm leading-relaxed text-white/75 hover:text-white">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A08B]" />
+              <span>{BUSINESS.addressLines.map((line) => <span key={line} className="block">{line}</span>)}</span>
+            </a>
+            <a href={`tel:${BUSINESS.phoneTel}`} className="mt-4 flex items-center gap-2 text-sm text-white/75 hover:text-white"><Phone className="h-4 w-4 text-[#D9A08B]" />{BUSINESS.phoneDisplay}</a>
+            <a href={`mailto:${BUSINESS.email}`} className="mt-2 flex items-start gap-2 break-all text-sm text-white/75 hover:text-white"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A08B]" />{BUSINESS.email}</a>
+          </address>
         </div>
-        <p aria-hidden="true" className="f-serif mt-14 select-none whitespace-nowrap text-[18vw] leading-[0.8] tracking-[-0.04em] text-[#F7F5F0]/[0.06] lg:text-[15vw]">Ravinder</p>
-        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {BUSINESS.name}. All rights reserved.</p>
-          <button onClick={() => scrollToId("home")} data-testid="footer-back-to-top" className="inline-flex items-center gap-2 self-start hover:text-[#D8BE8A]">Back to top <ArrowUp className="h-3.5 w-3.5" /></button>
+        <div className="flex flex-col gap-3 pt-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</p>
+          <a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="inline-flex items-center gap-2 hover:text-white">
+            Back to top <ArrowUp className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </footer>

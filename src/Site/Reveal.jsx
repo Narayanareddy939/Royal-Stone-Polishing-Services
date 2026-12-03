@@ -18,8 +18,8 @@ export const Reveal = ({ children, delay = 0, y = 28, className = "", as = "div"
 };
 
 export const Eyebrow = ({ children, dark = false, className = "" }) => (
-  <p className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] ${dark ? "text-[#CDB37F]" : "text-[#7A6136]"} ${className}`}>
-    <span className={`h-px w-10 ${dark ? "bg-[#B99A62]" : "bg-[#7A6136]"}`} />
+  <p className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] ${dark ? "text-[#C8856D]" : "text-[#A85D45]"} ${className}`}>
+    <span className={`h-px w-10 ${dark ? "bg-[#A85D45]" : "bg-[#A85D45]"}`} />
     {children}
   </p>
 );

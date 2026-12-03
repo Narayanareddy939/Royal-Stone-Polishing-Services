@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://ravindermarble.in/sitemap.xml

@@ -1,59 +1,60 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Sparkles, Gem, Building2, Layers, ClipboardCheck, HeartHandshake } from "lucide-react";
-import { Reveal, Eyebrow, Img, EASE } from "./Reveal";
-import { BENEFITS } from "../data/site";
+import { ArrowRight, Clock3, Gem, ShieldCheck, Users } from "lucide-react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { BUSINESS } from "../data/site";
 
-const ICONS = [Sparkles, Gem, Building2, Layers, ClipboardCheck, HeartHandshake];
+const FEATURES = [
+  { title: "Experienced Team", icon: Users },
+  { title: "Premium Equipment", icon: Gem },
+  { title: "Quality Materials", icon: ShieldCheck },
+  { title: "On-Time Service", icon: Clock3 },
+];
 
 export default function WhyUs() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
-
   return (
-    <section id="about" ref={ref} data-testid="why-us-section" className="bg-[#171918] text-[#F7F5F0]">
-      <div className="mx-auto grid max-w-[1680px] lg:grid-cols-2">
-        <div className="relative min-h-[60svh] overflow-hidden lg:min-h-full">
-          <motion.div
-            initial={{ clipPath: "inset(12% 12% 12% 12% round 32px)" }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0% round 0px)" }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 1.4, ease: EASE }}
-            className="absolute inset-0"
-          >
-            <motion.div style={{ y }} className="absolute -inset-y-[10%] inset-x-0">
-              <Img name="lobby-gold" alt="Polished marble floor in a grand lobby with golden light" sizes="(max-width: 1024px) 100vw, 50vw" className="h-full w-full object-cover" />
-            </motion.div>
-          </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171918]/70 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#171918]/40" />
-          <p className="f-serif absolute bottom-8 left-6 right-6 text-3xl italic leading-tight sm:left-10 sm:text-4xl">“Every floor has a shine waiting underneath.”</p>
-        </div>
-        <div className="px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <Reveal>
-            <Eyebrow dark>Why choose us</Eyebrow>
-            <h2 className="f-serif mt-5 text-4xl leading-[1.05] sm:text-5xl lg:text-5xl">Careful hands. <em className="text-[#D8BE8A]">Honest work.</em></h2>
-            <p className="mt-6 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">Ravinder Marble Polishing Services is a professional floor refinishing service in Hyderabad, offering marble polishing, marble restoration, granite polishing, floor cleaning and deep cleaning.</p>
-          </Reveal>
-          <ul className="mt-9 grid gap-x-8 sm:grid-cols-2">
-            {BENEFITS.map((b, i) => {
-              const Icon = ICONS[i];
-              return (
-                <Reveal as="li" key={b.title} delay={i * 0.06} className="group border-t border-white/12 py-5" >
-                  <div data-testid={`benefit-${i}`} className="flex gap-4">
-                    <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B99A62]/50 text-[#D8BE8A] transition-[background-color,color] duration-500 group-hover:bg-[#B99A62] group-hover:text-[#171918]">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <h3 className="f-serif text-xl">{b.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-zinc-400">{b.text}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ul>
-        </div>
+    <section id="about" data-testid="why-us-section" className="bg-white">
+      <div className="grid lg:grid-cols-2">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.03 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7 }}
+          className="relative min-h-[340px] overflow-hidden sm:min-h-[450px] lg:min-h-[590px]"
+        >
+          <img
+            src="/images/lobby-gold.webp"
+            alt="Marble staircase and polished stone flooring in a grand interior"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+          />
+          <span className="absolute bottom-5 left-5 bg-[#252925]/85 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white">Natural stone, thoughtfully restored</span>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65 }}
+          className="flex flex-col justify-center bg-[#F5F2EC] px-5 py-12 sm:px-8 sm:py-14 lg:px-9 xl:px-10"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85D45]">About Us</p>
+          <h2 className="mt-3 font-serif text-4xl font-semibold leading-[1.08] text-[#252925] sm:text-5xl">
+            Hyderabad’s Trusted Stone Polishing Experts
+          </h2>
+          <p className="mt-5 text-sm leading-7 text-[#454943] sm:text-base">
+            {BUSINESS.name} provides marble and stone polishing services in Hyderabad. We take care to match our approach to the stone, the surface condition, and the finish you want.
+          </p>
+          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-y border-[#D8D2C8] py-5">
+            {FEATURES.slice(0, 3).map(({ title, icon: Icon }) => (
+              <div key={title} className="flex items-center gap-2.5 text-sm text-[#454943]">
+                <Icon className="h-5 w-5 shrink-0 text-[#A85D45]" strokeWidth={1.6} />
+                <span>{title}</span>
+              </div>
+            ))}
+          </div>
+          <Link to="/about" className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#A85D45] px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(168,93,69,0.2)] transition-colors hover:bg-[#914B37]">
+            Know More About Us <ArrowRight className="h-4 w-4" />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

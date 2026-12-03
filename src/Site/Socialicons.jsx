@@ -19,7 +19,7 @@ export const SocialLink = ({ href, label, children, className = "", testid }) =>
     rel="noopener noreferrer"
     aria-label={label}
     data-testid={testid}
-    className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#B99A62] hover:text-[#171918] ${className}`}
+    className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#A85D45] hover:text-[#252925] ${className}`}
   >
     {children}
   </a>

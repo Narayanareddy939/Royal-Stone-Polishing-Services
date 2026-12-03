@@ -9,34 +9,34 @@ html {
 
 body {
     margin: 0;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    background: #F7F5F0;
-    color: #171918;
+    font-family: "Inter", system-ui, sans-serif;
+    background: #F5F2EC;
+    color: #252925;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 @layer base {
     :root {
-        --background: 40 27% 95%;
-        --foreground: 150 4% 9%;
+        --background: 40 27% 94%;
+        --foreground: 120 5% 15%;
         --card: 0 0% 100%;
-        --card-foreground: 150 4% 9%;
+        --card-foreground: 120 5% 15%;
         --popover: 0 0% 100%;
-        --popover-foreground: 150 4% 9%;
-        --primary: 150 4% 9%;
-        --primary-foreground: 40 27% 95%;
-        --secondary: 40 17% 92%;
-        --secondary-foreground: 150 4% 9%;
-        --muted: 40 17% 92%;
-        --muted-foreground: 40 4% 33%;
-        --accent: 38 38% 56%;
-        --accent-foreground: 150 4% 9%;
+        --popover-foreground: 120 5% 15%;
+        --primary: 13 42% 46%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 37 15% 82%;
+        --secondary-foreground: 120 5% 15%;
+        --muted: 142 10% 36%;
+        --muted-foreground: 100 4% 27%;
+        --accent: 13 42% 46%;
+        --accent-foreground: 0 0% 100%;
         --destructive: 8 59% 40%;
         --destructive-foreground: 0 0% 98%;
-        --border: 40 10% 85%;
-        --input: 40 10% 85%;
-        --ring: 38 38% 56%;
+        --border: 37 15% 82%;
+        --input: 37 15% 82%;
+        --ring: 13 42% 46%;
         --radius: 1rem;
     }
 }

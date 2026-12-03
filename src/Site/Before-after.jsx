@@ -68,7 +68,7 @@ function BeforeAfterCard({ comparison }) {
   };
 
   return (
-    <figure data-testid={`before-after-card-${comparison.id}`} className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F1110] shadow-[0_20px_50px_-35px_rgba(0,0,0,0.8)]">
+    <figure data-testid={`before-after-card-${comparison.id}`} className="overflow-hidden rounded-2xl border border-white/10 bg-[#252925] shadow-[0_20px_50px_-35px_rgba(0,0,0,0.8)]">
       <div
         ref={sliderRef}
         data-testid={`before-after-slider-${comparison.id}`}
@@ -83,9 +83,9 @@ function BeforeAfterCard({ comparison }) {
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
           <img src={comparison.before} srcSet={getSrcSet(comparison.before)} sizes="(max-width: 1023px) 50vw, 33vw" alt={comparison.beforeAlt} className="comparison-before absolute inset-0 h-full w-full object-cover" draggable="false" loading="lazy" decoding="async" />
         </div>
-        <span className="absolute left-2 top-2 rounded-sm bg-[#171918]/90 px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-white sm:left-3 sm:top-3 sm:text-[9px]">Before</span>
-        <span className="absolute right-2 top-2 rounded-sm bg-[#D8BE8A] px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#171918] sm:right-3 sm:top-3 sm:text-[9px]">After</span>
-        <div className="absolute inset-y-0 w-0.5 bg-[#D8BE8A] shadow-[0_0_12px_rgba(0,0,0,0.5)]" style={{ left: `${position}%` }}>
+        <span className="absolute left-2 top-2 rounded-sm bg-[#252925]/90 px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-white sm:left-3 sm:top-3 sm:text-[9px]">Before</span>
+        <span className="absolute right-2 top-2 rounded-sm bg-[#C8856D] px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#252925] sm:right-3 sm:top-3 sm:text-[9px]">After</span>
+        <div className="absolute inset-y-0 w-0.5 bg-[#C8856D] shadow-[0_0_12px_rgba(0,0,0,0.5)]" style={{ left: `${position}%` }}>
           <button
             type="button"
             role="slider"
@@ -96,7 +96,7 @@ function BeforeAfterCard({ comparison }) {
             aria-valuetext={`${Math.round(position)}% before image visible`}
             onKeyDown={onKeyDown}
             data-testid={`before-after-handle-${comparison.id}`}
-            className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-[#D8BE8A] text-[#171918] shadow-lg transition-transform duration-300 hover:scale-110 sm:h-11 sm:w-11"
+            className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-[#C8856D] text-[#252925] shadow-lg transition-transform duration-300 hover:scale-110 sm:h-11 sm:w-11"
           >
             <MoveHorizontal className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
@@ -111,13 +111,13 @@ function BeforeAfterCard({ comparison }) {
 
 export default function BeforeAfter() {
   return (
-    <section data-testid="before-after-section" className="bg-[#171918] px-4 py-16 text-[#F7F5F0] sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section data-testid="before-after-section" className="bg-[#252925] px-4 py-16 text-[#F5F2EC] sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1680px]">
         <div className="mb-8 grid gap-4 sm:mb-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <Eyebrow dark>The transformation</Eyebrow>
             <h2 className="f-serif mt-4 text-3xl leading-[1.05] sm:text-4xl lg:text-5xl">
-              From dull and worn to <em className="text-[#D8BE8A]">mirror-bright.</em>
+              From dull and worn to <em className="text-[#C8856D]">mirror-bright.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5">
