@@ -6,6 +6,7 @@ export const BUSINESS = {
   category: "Marble and stone polishing services",
   tagline: "Bring Back the Natural Shine",
   phoneDisplay: "7730851757",
+  phoneTel: "7730851757",
   phoneHref: "tel:7730851757",
   whatsapp: "917730851757",
   whatsappDisplay: "+91 7730851757",
@@ -27,6 +28,14 @@ const ADDRESS_QUERY = `${BUSINESS.name}, ${BUSINESS.fullAddress}`;
 
 export const MAPS_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS_QUERY)}`;
 export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_QUERY)}&output=embed`;
+
+export const NAV = [
+  { id: "home", label: "Home", path: "/", hash: "#home" },
+  { id: "matcher", label: "Stone Matcher", path: "/#matcher", hash: "#matcher" },
+  { id: "services", label: "All Services", path: "/services", hash: "#services" },
+  { id: "work", label: "Our Work", path: "/gallery", hash: "#work" },
+  { id: "contact", label: "Contact", path: "/contact", hash: "#contact" },
+];
 
 export const NAV_ANCHORS = [
   { id: "home", label: "Home", hash: "#home", path: "/" },
