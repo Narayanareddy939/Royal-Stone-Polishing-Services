@@ -1,65 +1,72 @@
-export const WHATSAPP_NUMBER = "917730851757";
+import { BUSINESS } from "../data/site";
 
 export const whatsappUrl = (message) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export function openWhatsAppMessage(message) {
   window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
 }
 
-export const serviceMessage = (serviceName) => `Hello Royal Stone Polishing Services,
-
-I am interested in ${serviceName}.
-
-Please share the details and estimated pricing.
-
-My location:
-
-Thank you.`;
+export const serviceMessage = (serviceName) =>
+  [
+    `Hello ${BUSINESS.name},`,
+    "",
+    `I am interested in ${serviceName} in Hyderabad.`,
+    "Please share details and let me know when a floor inspection can be arranged.",
+    "",
+    "My location in Hyderabad:",
+    "",
+    "Thank you.",
+  ].join("\n");
 
 export function openWhatsApp(serviceName) {
   openWhatsAppMessage(serviceMessage(serviceName));
 }
 
-export const GENERAL_MESSAGE = `Hello Royal Stone Polishing Services,
+export const GENERAL_MESSAGE = [
+  `Hello ${BUSINESS.name},`,
+  "",
+  "I would like to request an estimate for stone / marble polishing in Hyderabad.",
+  "",
+  "Stone type:",
+  "Approximate area (sq. ft.):",
+  "My location:",
+  "",
+  "Thank you.",
+].join("\n");
 
-I would like a free estimate for my floor.
-
-My location:
-
-Thank you.`;
-
-export const REVIEW_MESSAGE = `Hello Royal Stone Polishing Services,
-
-I would like to share a review of your service.
-
-Service taken:
-My review:
-
-Thank you.`;
-
-export const areaMessage = (area) => `Hello Royal Stone Polishing Services,
-
-Do you provide marble and stone polishing services in ${area}, Hyderabad?
-
-Please share the details.
-
-Thank you.`;
+export function buildMatcherMessage({ stone, condition, treatment }) {
+  return [
+    `Hello ${BUSINESS.name},`,
+    "",
+    "I used the Stone Matcher on your website and would like to request an inspection and estimate:",
+    "",
+    `Selected stone: ${stone}`,
+    `Floor condition: ${condition}`,
+    `Suggested treatment: ${treatment}`,
+    "",
+    "My location in Hyderabad:",
+    "",
+    "Thank you.",
+  ].join("\n");
+}
 
 export function buildInquiryMessage(f) {
   return [
-    "Hello Royal Stone Polishing Services,",
+    `Hello ${BUSINESS.name},`,
     "",
-    "I would like an estimate. My details:",
+    "I would like an inspection and estimate. My details:",
     "",
-    `Name: ${f.name}`,
-    `Phone: ${f.phone}`,
-    f.email ? `Email: ${f.email}` : null,
-    `Service required: ${f.service}`,
-    f.message ? `Message: ${f.message}` : null,
+    `Name: ${f.name.trim()}`,
+    f.phone && f.phone.trim() ? `Phone: ${f.phone.trim()}` : null,
+    f.email && f.email.trim() ? `Email: ${f.email.trim()}` : null,
+    `Location: ${f.location ? f.location.trim() : ""}`,
+    f.service ? `Service required: ${f.service}` : null,
+    f.areaSqft && String(f.areaSqft).trim() ? `Approximate area: ${String(f.areaSqft).trim()} sq. ft.` : null,
+    f.message && f.message.trim() ? `Message: ${f.message.trim()}` : null,
     "",
     "Thank you.",
   ]
-    .filter((l) => l !== null)
+    .filter((line) => line !== null)
     .join("\n");
 }

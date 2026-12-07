@@ -1,113 +1,499 @@
+export const SITE_URL = (process.env.REACT_APP_SITE_URL || "https://royalstonepolishing.in").replace(/\/$/, "");
+
 export const BUSINESS = {
-  name: "Royal Stone Polishing Services",
-  category: "Marble and stone polishing",
+  name: "Marble Polishing Services",
+  shortName: "Marble Polishing",
+  category: "Marble and stone polishing services",
+  tagline: "Bring Back the Natural Shine",
   phoneDisplay: "7730851757",
-  phoneTel: "+917730851757",
+  phoneHref: "tel:7730851757",
   whatsapp: "917730851757",
+  whatsappDisplay: "+91 7730851757",
+  whatsappUrl: "https://wa.me/917730851757",
   email: "royalstonepolishingservies@gmail.com",
   addressLines: [
-    "H.No. 8-3-229/D/39/1,",
-    "Venkatgiri, Yousufguda,",
-    "Hyderabad, Telangana 500045",
+    "H.NO. 8-1-68/A/238,",
+    "Vinayak Nagar Colony, Shaikpet,",
+    "Shivaji Nagar, Hyderabad, Telangana 500104",
   ],
+  fullAddress: "H.NO. 8-1-68/A/238, Vinayak Nagar Colony, Shaikpet, Shivaji Nagar, Hyderabad, Telangana 500104",
+  serviceArea: "Hyderabad, Telangana, India",
+
+  instagram: "https://www.instagram.com/srinath.nenavath/",
+  instagramHandle: "@srinath.nenavath",
 };
 
-const ADDRESS_QUERY =
-  "Royal Stone Polishing Services, H.No. 8-3-229/D/39/1, Venkatgiri, Yousufguda, Hyderabad, Telangana 500045";
+const ADDRESS_QUERY = `${BUSINESS.name}, ${BUSINESS.fullAddress}`;
 
 export const MAPS_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS_QUERY)}`;
+export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_QUERY)}&output=embed`;
 
-export const NAV = [
+export const NAV_ANCHORS = [
+  { id: "home", label: "Home", hash: "#home", path: "/" },
+  { id: "matcher", label: "Stone Matcher", hash: "#matcher", path: "/#matcher" },
+  { id: "services", label: "All Services", hash: "#services", path: "/services" },
+  { id: "work", label: "Our Work", hash: "#work", path: "/gallery" },
+  { id: "contact", label: "Contact", hash: "#contact", path: "/contact" },
+];
+
+export const FOOTER_NAV = [
   { id: "home", label: "Home", path: "/" },
-  { id: "services", label: "Services", path: "/services" },
+  { id: "services", label: "All Services", path: "/services" },
   { id: "about", label: "About Us", path: "/about" },
-  { id: "gallery", label: "Gallery", path: "/gallery" },
-  { id: "contact", label: "Contact", path: "/contact" },
+  { id: "gallery", label: "Our Work", path: "/gallery" },
+  { id: "contact", label: "Contact Us", path: "/contact" },
+  { id: "privacy", label: "Privacy Policy", path: "/privacy-policy" },
+  { id: "terms", label: "Terms & Conditions", path: "/terms" },
 ];
 
-export const MARBLE_SERVICES = [
+export const FINISH_OPTIONS = [
   {
-    id: "marble-polishing",
-    title: "Marble Polishing",
-    image: "marble-chairs",
-    heroImage: "marble-chairs",
-    aboutImage: "white-curtain",
-    desc: "Restore the natural shine and elegance of marble surfaces.",
-    detail:
-      "Careful honing and polishing refreshes marble's natural colour and veining. We assess each floor first and select a finish suited to the stone and its condition.",
+    id: "mirror",
+    label: "Mirror finish",
+    image: "lobby",
+    alt: "Illustrative concept image of a high-gloss mirror-finish polished marble lobby floor",
+    description:
+      "High-clarity reflective polish suited to living rooms, foyers, and reception spaces where crisp surface reflection is preferred.",
   },
   {
-    id: "granite-polishing",
-    title: "Granite Polishing",
-    image: "granite-tex",
-    heroImage: "granite-tex",
-    aboutImage: "black-counter",
-    desc: "Enhance durability and bring out the rich finish of granite.",
-    detail:
-      "The right polishing sequence can restore depth and clarity to granite floors and counters. Our approach is tailored to the surface and the finish you want.",
+    id: "satin",
+    label: "Satin finish",
+    image: "white-curtain",
+    alt: "Illustrative concept image of a smooth satin-finish marble floor in a sunlit room",
+    description:
+      "Smooth, low-glare soft sheen that brings out natural stone veining with balanced warmth and comfortable everyday livability.",
   },
   {
-    id: "floor-polishing",
-    title: "Floor Polishing",
-    image: "hero-corridor",
-    heroImage: "lobby",
-    aboutImage: "beige-doorway",
-    desc: "Achieve a smooth, glossy, and long-lasting floor finish.",
-    detail:
-      "Stone floors are cleaned and polished with attention to the whole surface, including edges and high-traffic areas, for an even and refreshed appearance.",
-  },
-  {
-    id: "marble-grinding",
-    title: "Marble Grinding",
-    image: "tex-grey",
-    heroImage: "stone-tiles",
-    aboutImage: "tex-carrara",
-    desc: "Remove scratches, stains, and uneven surfaces.",
-    detail:
-      "Where a floor is uneven or deeply marked, grinding can prepare it for honing and polishing. The required work is determined after inspecting the stone.",
-  },
-  {
-    id: "stone-restoration",
-    title: "Stone Restoration",
-    image: "lobby-gold",
-    heroImage: "beige-doorway",
-    aboutImage: "marble-chairs",
-    desc: "Repair, clean, and bring back the original look of natural stone.",
-    detail:
-      "Stone restoration starts with understanding the material and its condition. We plan appropriate cleaning and finishing steps to improve its appearance.",
+    id: "honed",
+    label: "Honed finish",
+    image: "tex-carrara",
+    alt: "Illustrative concept image of a clean honed matte Carrara marble stone surface",
+    description:
+      "Refined matte finish with minimal surface glare, well suited for stone interiors where subtle texture and muted tone are preferred.",
   },
 ];
 
-export const GALLERY_CATEGORIES = [
+export const STONE_TYPES = [
+  "Italian Marble",
+  "Indian Marble",
+  "Granite",
+  "Kota / Mosaic",
+];
+
+export const FLOOR_CONDITIONS = [
+  "Dull / Matte Finish",
+  "Scratches & Uneven",
+  "Grime & Stains",
+];
+
+export const MATCHER_RECOMMENDATIONS = {
+  "Italian Marble": {
+    "Dull / Matte Finish": {
+      treatment: "Italian Marble Diamond Polishing & Buffing",
+      summary:
+        "Fine progressive diamond honing pads followed by gentle polishing help restore clarity and natural veining on delicate Italian marble.",
+      serviceId: "italian-marble-polishing",
+      serviceTitle: "Italian Marble Polishing",
+    },
+    "Scratches & Uneven": {
+      treatment: "Controlled Grinding, Honing & Diamond Polishing",
+      summary:
+        "Careful leveling and staged honing can reduce surface scratches and lippage before rebuilding an even satin or mirror finish.",
+      serviceId: "marble-restoration-services",
+      serviceTitle: "Marble Restoration Services",
+    },
+    "Grime & Stains": {
+      treatment: "Stone-Safe Marble Cleaning & Protective Buffing",
+      summary:
+        "Surface-safe cleaning lifts embedded grime without harsh acids, followed by honing or polishing depending on mark depth.",
+      serviceId: "marble-cleaning",
+      serviceTitle: "Marble Cleaning",
+    },
+  },
+  "Indian Marble": {
+    "Dull / Matte Finish": {
+      treatment: "Marble Floor Diamond Polishing or Crystallization",
+      summary:
+        "Multi-stage diamond polishing or crystallization helps revive faded brightness and create a uniform finish across Indian marble rooms.",
+      serviceId: "marble-floor-polishing",
+      serviceTitle: "Marble Floor Polishing",
+    },
+    "Scratches & Uneven": {
+      treatment: "Marble Floor Grinding, Sanding & Re-Polishing",
+      summary:
+        "Grinding flattens uneven tile joints and removes deeper traffic scratches, preparing a smooth base for multi-grit polishing.",
+      serviceId: "marble-floor-grinding",
+      serviceTitle: "Marble Floor Grinding",
+    },
+    "Grime & Stains": {
+      treatment: "Deep Floor Cleaning & Staged Marble Honing",
+      summary:
+        "Thorough deep cleaning clears surface dirt and residue, followed by targeted honing where etching or dull patches remain.",
+      serviceId: "deep-floor-cleaning",
+      serviceTitle: "Deep Floor Cleaning",
+    },
+  },
+  Granite: {
+    "Dull / Matte Finish": {
+      treatment: "Granite Floor Diamond Polishing",
+      summary:
+        "Because granite is dense and hard, high-grit diamond abrasives and dedicated granite buffing are used to bring back depth and sheen.",
+      serviceId: "granite-floor-polishing",
+      serviceTitle: "Granite Floor Polishing",
+    },
+    "Scratches & Uneven": {
+      treatment: "Heavy-Duty Stone Grinding & Granite Polishing",
+      summary:
+        "Targeted grinding smooths worn traffic lanes and minor surface unevenness before finishing with granite-grade diamond pads.",
+      serviceId: "granite-floor-polishing",
+      serviceTitle: "Granite Floor Polishing",
+    },
+    "Grime & Stains": {
+      treatment: "Deep Floor Cleaning & Countertop / Floor Buffing",
+      summary:
+        "Stone-safe degreasing and deep cleaning remove built-up kitchen or floor residue, followed by polishing to refresh surface lustre.",
+      serviceId: "deep-floor-cleaning",
+      serviceTitle: "Deep Floor Cleaning",
+    },
+  },
+  "Kota / Mosaic": {
+    "Dull / Matte Finish": {
+      treatment: "Kota Stone or Mosaic Polishing",
+      summary:
+        "Progressive honing and polishing smooths weathered stone pores and restores an even, easy-to-clean surface sheen.",
+      serviceId: "kota-stone-polishing",
+      serviceTitle: "Kota Stone Polishing",
+    },
+    "Scratches & Uneven": {
+      treatment: "Surface Grinding & Mosaic / Kota Restoration",
+      summary:
+        "Grinding removes rough patches and uneven edges so the natural colour and aggregate pattern of Kota or mosaic look consistent again.",
+      serviceId: "mosaic-flooring-polishing",
+      serviceTitle: "Mosaic Flooring Polishing",
+    },
+    "Grime & Stains": {
+      treatment: "Deep Floor Scrubbing & Stone Polishing",
+      summary:
+        "Deep mechanical cleaning lifts settled grime from porous stone and grout joints before finishing with protective buffing.",
+      serviceId: "deep-floor-cleaning",
+      serviceTitle: "Deep Floor Cleaning",
+    },
+  },
+};
+
+export const SERVICE_CATEGORIES = [
   "All",
   "Marble Polishing",
-  "Granite Polishing",
-  "Floor Polishing",
-  "Grinding",
-  "Restoration",
+  "Grinding & Restoration",
+  "Granite, Kota & Mosaic",
+  "Cleaning & Care",
 ];
 
-export const GALLERY = [
-  { image: "white-curtain", category: "Marble Polishing", title: "Bright marble floor detail", ratio: "aspect-[4/3]" },
-  { image: "marble-chairs", category: "Marble Polishing", title: "Polished marble interior", ratio: "aspect-[4/3]" },
-  { image: "granite-tex", category: "Granite Polishing", title: "Dark granite surface", ratio: "aspect-[4/3]" },
-  { image: "black-counter", category: "Granite Polishing", title: "Granite counter finish", ratio: "aspect-[4/3]" },
-  { image: "lobby", category: "Floor Polishing", title: "Reflective stone lobby", ratio: "aspect-[4/3]" },
-  { image: "hero-corridor", category: "Floor Polishing", title: "Marble corridor flooring", ratio: "aspect-[4/3]" },
-  { image: "tex-grey", category: "Grinding", title: "Natural grey stone texture", ratio: "aspect-[4/3]" },
-  { image: "stone-tiles", category: "Grinding", title: "Stone tile pattern", ratio: "aspect-[4/3]" },
-  { image: "beige-doorway", category: "Restoration", title: "Warm stone entrance", ratio: "aspect-[4/3]" },
-  { image: "lobby-gold", category: "Restoration", title: "Marble lobby interior", ratio: "aspect-[4/3]" },
-  { image: "bath-grey", category: "Marble Polishing", title: "Grey marble interior", ratio: "aspect-[4/3]" },
-  { image: "checker", category: "Restoration", title: "Two-tone stone floor", ratio: "aspect-[4/3]" },
-  { image: "tex-carrara", category: "Marble Polishing", title: "Carrara marble detail", ratio: "aspect-[4/3]" },
+const svc = (id, title, category, image, desc, detail, highlights, aboutImage = image) => ({
+  id,
+  title,
+  category,
+  image,
+  heroImage: image,
+  aboutImage,
+  desc,
+  detail,
+  highlights,
+  faq: [
+    {
+      q: "Do you inspect the floor before confirming the process?",
+      a: "Yes. We inspect the stone type, wear, and room area on site or discuss photos first before recommending the treatment and sharing an estimate.",
+    },
+    {
+      q: "Can I request a matte, satin, or mirror finish?",
+      a: "Yes, where the stone type and condition allow. We discuss your preferred finish during inspection so the polishing sequence matches your goal.",
+    },
+  ],
+});
+
+export const MARBLE_SERVICES = [
+  svc(
+    "marble-floor-polishing",
+    "Marble Floor Polishing",
+    "Marble Polishing",
+    "marble-chairs",
+    "Lifts dullness and light scratches so your marble floor regains a clean, even shine.",
+    "We clean, hone, and polish marble floors step by step, then buff the surface for a smooth and consistent finish across living rooms, halls, and bedrooms.",
+    ["Smooths surface dullness and light traffic marks", "Even finish across edges and open floor areas", "Suitable for residential and commercial rooms"],
+    "white-curtain",
+  ),
+  svc(
+    "italian-marble-polishing",
+    "Italian Marble Polishing",
+    "Marble Polishing",
+    "white-curtain",
+    "Gentle, considered polishing tailored for softer, delicately veined Italian marble.",
+    "Italian marble varieties benefit from careful pad selection and controlled speeds. We inspect the stone first to bring back clarity and natural veining without harsh abrasion.",
+    ["Careful handling for delicate veining", "Controlled honing and polishing stages", "Matches mirror, satin, or honed preferences"],
+    "lobby-gold",
+  ),
+  svc(
+    "white-marble-polishing",
+    "White Marble Polishing",
+    "Marble Polishing",
+    "tex-white",
+    "Refreshes the bright, clean appearance of white marble floors and corridors.",
+    "We remove surface grime and light discolouration where the stone condition allows, then polish evenly so white marble interiors look clean and bright.",
+    ["Helps reduce surface dullness", "Non-acidic stone-safe cleaning approach", "Bright, even light reflection"],
+    "tex-carrara",
+  ),
+  svc(
+    "marble-diamond-polishing",
+    "Marble Diamond Polishing",
+    "Marble Polishing",
+    "tex-carrara",
+    "Progressive diamond abrasive pads for a crisp, reflective marble finish.",
+    "Using sequential diamond grit pads, we refine the stone surface gradually from fine honing to high-clarity polishing based on the marble's condition.",
+    ["Multi-stage diamond grit progression", "Reduces fine surface swirl and haze", "Tailored to natural marble hardness"],
+    "lobby",
+  ),
+  svc(
+    "marble-crystallization-services",
+    "Marble Crystallization Services",
+    "Marble Polishing",
+    "hero-corridor",
+    "Surface crystallization treatment to refresh gloss on busy marble floors.",
+    "Crystallization creates a glossy surface finish suited to high-traffic lobbies, corridors, and living spaces after proper cleaning and preparation.",
+    ["Enhances surface gloss in busy areas", "Applied after clean surface preparation", "Discussed after checking marble compatibility"],
+    "marble-chairs",
+  ),
+  svc(
+    "marble-restoration-services",
+    "Marble Restoration Services",
+    "Grinding & Restoration",
+    "beige-doorway",
+    "Revives older, worn, or etched marble floors through staged restoration.",
+    "For floors showing scratches, dull traffic lanes, or uneven patches, we assess the depth of wear and plan grinding, honing, and polishing steps accordingly.",
+    ["Addresses wear, scratches, and dull patches", "Step-by-step surface renewal", "Planned after physical inspection"],
+    "lobby-gold",
+  ),
+  svc(
+    "marble-floor-grinding",
+    "Marble Floor Grinding",
+    "Grinding & Restoration",
+    "tex-grey",
+    "Levels uneven tile edges and helps remove deeper surface scratches.",
+    "Where stone slabs have lippage or stubborn surface marks, controlled grinding flattens the floor to create an even base for subsequent honing and polishing.",
+    ["Evens out uneven joints and lippage", "Removes deeper surface wear", "Prepares stone for smooth polishing"],
+    "stone-tiles",
+  ),
+  svc(
+    "marble-sanding",
+    "Marble Sanding",
+    "Grinding & Restoration",
+    "checker",
+    "Smooths rough or weathered stone surfaces ahead of honing and polishing.",
+    "Sanding helps clear the worn top layer on weathered marble and prepares a uniform, clean base before finer polishing stages.",
+    ["Clears weathered surface layer", "Evens out rough stone patches", "Ideal preparation before final polish"],
+    "beige-doorway",
+  ),
+  svc(
+    "marble-floor-buffing",
+    "Marble Floor Buffing",
+    "Grinding & Restoration",
+    "lobby",
+    "Refreshes surface lustre on marble floors that are intact but slightly dulled.",
+    "When a floor does not need heavy grinding, buffing helps revive everyday shine and smooth out light scuffing between full restoration cycles.",
+    ["Lighter maintenance refresh", "Restores clarity on intact floors", "Minimal disruption to daily use"],
+    "hero-corridor",
+  ),
+  svc(
+    "marble-countertop-polishing",
+    "Marble Countertop Polishing",
+    "Grinding & Restoration",
+    "granite-kitchen",
+    "Polishing and smoothing for marble and stone kitchen or vanity countertops.",
+    "We carefully clean and polish stone countertops, islands, and bathroom vanities to lift light water marks and restore a clean, smooth surface.",
+    ["Suited to kitchen counters and vanities", "Careful edge and corner finishing", "Refreshes dull stone worktops"],
+    "black-counter",
+  ),
+  svc(
+    "granite-floor-polishing",
+    "Granite Floor Polishing",
+    "Granite, Kota & Mosaic",
+    "granite-tex",
+    "Brings back the rich colour depth and gloss of natural granite floors.",
+    "Granite requires harder diamond abrasives and appropriate machine pressure. We polish dark and light granite floors to revive their natural grain and reflection.",
+    ["Equipment suited to dense volcanic granite", "Revives natural stone colour and speckle", "Ideal for foyers, halls, and commercial areas"],
+    "black-counter",
+  ),
+  svc(
+    "kota-stone-polishing",
+    "Kota Stone Polishing",
+    "Granite, Kota & Mosaic",
+    "stone-tiles",
+    "Restores a smooth, clean, and uniform finish to Kota stone flooring.",
+    "Kota stone can turn patchy or rough over time. Grinding and polishing smooths the surface and brings out its natural earthy tone.",
+    ["Smooths rough or patchy Kota slabs", "Easier daily sweeping and mopping", "Suitable for homes, staircases, and corridors"],
+    "tex-grey",
+  ),
+  svc(
+    "mosaic-flooring-polishing",
+    "Mosaic Flooring Polishing",
+    "Granite, Kota & Mosaic",
+    "mosaic",
+    "Revives the natural colour and chip pattern of traditional mosaic floors.",
+    "Older mosaic and terrazzo floors often look cloudy from embedded grime. Staged grinding and polishing brings back the crisp stone-chip pattern and smooth feel.",
+    ["Reveals faded mosaic chip patterns", "Smooths pitted or worn areas", "Preserves classic residential flooring"],
+    "hex-mosaic",
+  ),
+  svc(
+    "marble-cleaning",
+    "Marble Cleaning",
+    "Cleaning & Care",
+    "bath-white",
+    "Stone-safe cleaning that removes surface grime without harsh chemicals.",
+    "Using methods suited to natural calcium-based stone, we lift everyday dirt and residue safely without etching or damaging marble surfaces.",
+    ["Avoids harsh acid cleaners", "Lifts settled grime from stone pores", "Safe preparation before buffing"],
+    "bath-grey",
+  ),
+  svc(
+    "deep-floor-cleaning",
+    "Deep Floor Cleaning",
+    "Cleaning & Care",
+    "golden-hall",
+    "Thorough mechanical scrubbing for stone floors with built-up dirt and grout grime.",
+    "Deep cleaning reaches edges, corners, and grout lines to lift stubborn surface buildup across marble, granite, Kota, and mosaic floors.",
+    ["Targets edges, corners, and grout lines", "Clears built-up dust and residue", "Great for post-renovation or seasonal care"],
+    "mopping",
+  ),
+  svc(
+    "residential-marble-polishing",
+    "Residential Marble Polishing",
+    "Cleaning & Care",
+    "bath-gold",
+    "Dedicated stone polishing for apartments, independent houses, and villas in Hyderabad.",
+    "Whether polishing a single living room or an entire home, we coordinate around your household schedule and work carefully around surrounding fixtures.",
+    ["Single rooms or full-home floor care", "Careful work around walls and fixtures", "Clear schedule discussed before starting"],
+    "hero-marble",
+  ),
+  svc(
+    "commercial-marble-polishing",
+    "Commercial Marble Polishing",
+    "Cleaning & Care",
+    "office",
+    "Polishing and floor care for offices, lobbies, showrooms, and commercial buildings.",
+    "We service commercial reception floors, corridors, and offices across Hyderabad, scheduling work cleanly to suit business operations.",
+    ["Suited to lobbies, offices, and showrooms", "Consistent finish across wide floor plates", "Flexible scheduling discussed upfront"],
+    "office-glass",
+  ),
+  svc(
+    "marble-maintenance-services",
+    "Marble Maintenance Services",
+    "Cleaning & Care",
+    "black-desk",
+    "Periodic cleaning and buffing to help stone floors hold their finish longer.",
+    "Scheduled maintenance keeps marble and granite looking clean and well-kept, reducing how often heavy restoration grinding is needed.",
+    ["Helps extend time between full polishes", "Keeps high-traffic zones tidy", "Tailored to home or office usage"],
+    "hotel-room",
+  ),
+];
+
+export const PROCESS_STEPS = [
+  {
+    step: 1,
+    title: "Initial enquiry",
+    detail: "Call or message us on WhatsApp with your stone type, locality in Hyderabad, and approximate area.",
+  },
+  {
+    step: 2,
+    title: "Surface inspection",
+    detail: "We inspect the floor condition, stone type, wear depth, and joint alignment on site.",
+  },
+  {
+    step: 3,
+    title: "Recommended treatment",
+    detail: "We explain the suitable grinding, honing, cleaning, or polishing steps and share a clear estimate.",
+  },
+  {
+    step: 4,
+    title: "Surface preparation",
+    detail: "The area is cleared and prepped so surrounding skirting, fixtures, and furniture stay protected.",
+  },
+  {
+    step: 5,
+    title: "Grinding or honing where required",
+    detail: "If uneven edges, scratches, or dull patches exist, staged grinding and honing even out the surface.",
+  },
+  {
+    step: 6,
+    title: "Polishing and finishing",
+    detail: "Progressive polishing pads and buffing build the agreed finish — mirror, satin, or honed.",
+  },
+  {
+    step: 7,
+    title: "Final inspection and customer walkthrough",
+    detail: "We clean residue, check edges and corners, and walk through the finished floor with you.",
+  },
 ];
 
 export const BENEFITS = [
-  { title: "Experienced Team", text: "Careful workmanship and attention to each stone surface." },
-  { title: "Premium Equipment", text: "Professional tools selected for the material and finish." },
-  { title: "Quality Materials", text: "Stone-appropriate products and considered techniques." },
-  { title: "On-Time Service", text: "Clear communication about visits and the work schedule." },
+  {
+    title: "Inspection Before Work",
+    text: "We check your stone type and floor wear first before recommending grinding, honing, or polishing.",
+  },
+  {
+    title: "Stone-Appropriate Methods",
+    text: "Different techniques and pad sequences for delicate Italian marble, Indian marble, granite, Kota, and mosaic.",
+  },
+  {
+    title: "Careful Edge & Corner Work",
+    text: "Attention to open floor spans as well as skirting edges, doorways, and corners.",
+  },
+  {
+    title: "Clear Communication",
+    text: "Direct contact by phone or WhatsApp with straightforward discussion on scope and schedule.",
+  },
 ];
 
-export const AREAS = ["Venkatgiri", "Yousufguda", "Hyderabad"];
+export const GALLERY_CATEGORIES = ["All", "Marble", "Granite", "Kota", "Mosaic", "Restoration"];
+
+export const GALLERY = [
+  { image: "hero-marble", category: "Marble", title: "Polished marble living room floor (Concept)", ratio: "aspect-[4/3]" },
+  { image: "white-curtain", category: "Marble", title: "Sunlit satin marble floor (Concept)", ratio: "aspect-[4/3]" },
+  { image: "marble-chairs", category: "Marble", title: "Refined marble dining interior (Concept)", ratio: "aspect-[4/3]" },
+  { image: "granite-tex", category: "Granite", title: "Dark granite floor surface (Concept)", ratio: "aspect-[4/3]" },
+  { image: "black-counter", category: "Granite", title: "Polished granite countertop finish (Concept)", ratio: "aspect-[4/3]" },
+  { image: "stone-tiles", category: "Kota", title: "Kota and natural stone tile floor (Concept)", ratio: "aspect-[4/3]" },
+  { image: "mosaic", category: "Mosaic", title: "Classic mosaic chip flooring (Concept)", ratio: "aspect-[4/3]" },
+  { image: "lobby", category: "Restoration", title: "Mirror-polished lobby marble (Concept)", ratio: "aspect-[4/3]" },
+  { image: "hero-corridor", category: "Marble", title: "Reflective marble corridor (Concept)", ratio: "aspect-[4/3]" },
+  { image: "beige-doorway", category: "Restoration", title: "Warm restored stone entrance (Concept)", ratio: "aspect-[4/3]" },
+  { image: "tex-carrara", category: "Marble", title: "Honed Carrara marble detail (Concept)", ratio: "aspect-[4/3]" },
+  { image: "checker", category: "Kota", title: "Two-tone natural stone tiles (Concept)", ratio: "aspect-[4/3]" },
+];
+
+export const BEFORE_AFTER_COMPARISONS = [
+  {
+    id: "marble-floor",
+    before: "/images/before.webp",
+    after: "/images/after.webp",
+    title: "Marble floor polishing (Illustrative)",
+    beforeAlt: "Illustrative marble floor showing dullness before polishing",
+    afterAlt: "Illustrative marble floor showing glossy finish after polishing",
+  },
+  {
+    id: "grey-marble",
+    before: "/images/white-curtain.webp",
+    after: "/images/beige-doorway.webp",
+    title: "Satin to warm gloss comparison (Illustrative)",
+    beforeAlt: "Illustrative duller stone surface comparison",
+    afterAlt: "Illustrative polished warm stone floor comparison",
+  },
+  {
+    id: "stone-floor",
+    before: "/images/hero-corridor.webp",
+    after: "/images/lobby.webp",
+    title: "Corridor stone finish comparison (Illustrative)",
+    beforeAlt: "Illustrative corridor stone floor comparison",
+    afterAlt: "Illustrative high-reflection lobby marble comparison",
+  },
+];
+
+export const SERVICE_AREAS_NOTE =
+  "Serving residential and commercial stone floors across Hyderabad, Telangana, including Shaikpet, Jubilee Hills, Banjara Hills, Madhapur, Gachibowli, Kondapur, Kukatpally, Begumpet, and Secunderabad.";

@@ -1,129 +1,235 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Expand } from "lucide-react";
 import { Link } from "react-router-dom";
 import Lightbox from "./Lightbox";
 import { GALLERY, GALLERY_CATEGORIES } from "../data/site";
+import { GENERAL_MESSAGE, whatsappUrl } from "../lib/whatsapp";
+import { WhatsAppIcon } from "./Socialicons";
+
+const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export default function Gallery({ preview = false, showHeading = true }) {
   const [category, setCategory] = useState("All");
   const [index, setIndex] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState(false);
+  const openerRef = useRef(null);
   const stripRef = useRef(null);
-  const items = preview ? GALLERY.slice(0, 5) : category === "All" ? GALLERY : GALLERY.filter((item) => item.category === category);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+
+  const filtered = category === "All" ? GALLERY : GALLERY.filter((item) => item.category === category);
+  const items = preview
+    ? filtered.slice(0, isMobile ? (mobileExpanded ? filtered.length : 3) : 6)
+    : filtered;
+
+  const openLightbox = (itemIndex, event) => {
+    openerRef.current = event.currentTarget;
+    setIndex(itemIndex);
+  };
+
+  const closeLightbox = () => {
+    setIndex(null);
+    openerRef.current?.focus();
+  };
 
   const moveStrip = (direction) => {
-    stripRef.current?.scrollBy({ left: direction * stripRef.current.clientWidth * 0.8, behavior: "smooth" });
+    stripRef.current?.scrollBy({ left: direction * stripRef.current.clientWidth * 0.85, behavior: "smooth" });
   };
 
   return (
-    <section id="work" data-testid="gallery-section" className={`px-5 py-14 sm:px-7 sm:py-16 lg:px-8 lg:py-20 ${preview ? "bg-[#F5F2EC]" : "bg-[#D8D2C8]"}`}>
-      <div className="mx-auto w-full">
-        <div className={`mb-7 flex gap-5 ${preview ? "items-end justify-between" : "flex-col sm:flex-row sm:items-end sm:justify-between"}`}>
-          {preview ? (
+    <section
+      id="work"
+      data-testid="gallery-section"
+      className="bg-[#E9E4D8]/65 px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          {showHeading && (
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85D45]">Representative Stone Surfaces</p>
-              <h2 className="mt-2 font-serif text-4xl font-semibold text-[#252925] sm:text-5xl">Our Work Gallery</h2>
-            </div>
-          ) : (
-            <div className="flex flex-1 flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              {showHeading && (
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85D45]">Selected Stone Surfaces</p>
-                  <h2 className="mt-2 font-serif text-4xl font-semibold text-[#252925] sm:text-5xl">Project Gallery</h2>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#454943]">Representative stone and interior photography. Each image shows a material or finish relevant to our services.</p>
-                </div>
-              )}
-              <nav className="flex flex-wrap gap-2" role="tablist" aria-label="Gallery filters">
-                {GALLERY_CATEGORIES.map((item) => (
-                  <button
-                    key={item}
-                    role="tab"
-                    aria-selected={category === item}
-                    onClick={() => setCategory(item)}
-                    data-testid={`gallery-filter-${item.toLowerCase().replace(/\s+/g, "-")}`}
-                    className={`min-h-10 rounded-full border px-4 text-xs font-medium transition-colors ${category === item ? "border-[#A85D45] bg-[#A85D45] text-white shadow-[0_6px_16px_rgba(168,93,69,0.2)]" : "border-[#252925]/25 bg-transparent text-[#252925] hover:bg-white"}`}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </nav>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#755B45] sm:text-xs">
+                Illustrative Stone Finishes
+              </p>
+              <h2 className="mt-2 font-serif text-3xl text-[#262D27] sm:text-4xl lg:text-5xl">
+                Our Work &amp; Surface Finishes
+              </h2>
+              <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#262D27]/80 sm:text-sm">
+                Illustrative concept images showing marble, granite, Kota, and mosaic finishes. Verified project photos are available upon enquiry.
+              </p>
             </div>
           )}
-          {preview && (
-            <div className="hidden items-center gap-2 sm:flex">
-              <button onClick={() => moveStrip(-1)} aria-label="Scroll gallery left" className="flex h-10 w-10 items-center justify-center border border-[#252925]/25 text-[#252925] hover:bg-[#252925] hover:text-white"><ArrowLeft className="h-4 w-4" /></button>
-              <button onClick={() => moveStrip(1)} aria-label="Scroll gallery right" className="flex h-10 w-10 items-center justify-center border border-[#252925]/25 text-[#252925] hover:bg-[#252925] hover:text-white"><ArrowRight className="h-4 w-4" /></button>
-            </div>
-          )}
+
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Gallery category filters">
+            {GALLERY_CATEGORIES.map((item) => {
+              const active = category === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setCategory(item)}
+                  data-testid={`gallery-filter-${slug(item)}`}
+                  className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors ${
+                    active
+                      ? "border-[#173D32] bg-[#173D32] text-[#FAF9F4]"
+                      : "border-[#9AA48A]/60 bg-[#FAF9F4] text-[#262D27] hover:border-[#173D32]"
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {preview ? (
-          <div ref={stripRef} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
-            {items.map((item, itemIndex) => (
-              <button key={item.image} onClick={() => setIndex(itemIndex)} className="group relative aspect-[4/3] w-[82vw] shrink-0 snap-start overflow-hidden rounded-[20px] text-left shadow-[0_14px_32px_rgba(37,41,37,0.14)] sm:w-[42vw] lg:w-[calc((100%-2rem)/3)]" aria-label={`Open ${item.title}`}>
-                <img src={`/images/${item.image}.webp`} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <span className="absolute inset-0 bg-gradient-to-t from-[#252925]/70 via-transparent to-transparent" />
-                <span className="absolute bottom-4 left-4 text-white">
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.15em] text-[#D9A08B]">{item.category}</span>
-                  <span className="mt-1 block font-serif text-xl">{item.title}</span>
-                </span>
-                <Expand className="absolute right-4 top-4 h-5 w-5 text-white opacity-0 transition-opacity group-hover:opacity-100" />
-              </button>
-            ))}
-          </div>
-        ) : (
-          <motion.div layout className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            <AnimatePresence initial={false}>
-              {items.map((item, itemIndex) => (
-                <motion.figure
-                  key={item.image}
-                  layout
-                  initial={{ opacity: 0, y: 20, rotateX: -4 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4, delay: Math.min(itemIndex * 0.035, 0.2) }}
-                  whileHover={{ y: -5, rotateY: -2, scale: 1.015 }}
-                  style={{ transformPerspective: 900, transformStyle: "preserve-3d" }}
-                  className="interactive-tilt m-0"
+          <>
+            <div className="mb-4 flex items-center justify-between gap-2 sm:hidden">
+              <span className="text-xs font-medium text-[#262D27]/75">Swipe or tap any image to enlarge</span>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => moveStrip(-1)}
+                  aria-label="Scroll gallery left"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#173D32]/25 bg-white text-[#173D32]"
                 >
-                  <button
-                    onClick={() => setIndex(itemIndex)}
-                    data-testid={`gallery-item-${item.image}`}
-                    className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-white text-left shadow-[0_14px_32px_rgba(37,41,37,0.14)]"
-                    aria-label={`Open ${item.title}`}
-                  >
-                    <img src={`/images/${item.image}.webp`} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <span className="absolute inset-0 bg-gradient-to-t from-[#252925]/75 via-transparent to-transparent opacity-90" />
-                    <span className="absolute bottom-4 left-4 right-4 text-white">
-                      <span className="block text-[10px] font-semibold uppercase tracking-[0.15em] text-[#D9A08B]">{item.category}</span>
-                      <span className="mt-1 block font-serif text-xl">{item.title}</span>
-                    </span>
-                    <Expand className="absolute right-4 top-4 h-5 w-5 text-white opacity-0 transition-opacity group-hover:opacity-100" />
-                  </button>
-                </motion.figure>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        )}
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => moveStrip(1)}
+                  aria-label="Scroll gallery right"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#173D32]/25 bg-white text-[#173D32]"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
 
-        {preview && (
-          <div className="mt-5 flex items-center justify-between">
-            <div className="flex items-center gap-2" aria-label="Gallery slides">
+            <div
+              ref={stripRef}
+              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3"
+            >
               {items.map((item, itemIndex) => (
                 <button
-                  key={item.image}
+                  key={`${item.image}-${item.category}`}
                   type="button"
-                  aria-label={`Go to gallery image ${itemIndex + 1}`}
-                  onClick={() => stripRef.current?.children[itemIndex]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" })}
-                  className="h-2 w-2 rounded-full bg-[#A85D45]/35 transition-colors hover:bg-[#A85D45]"
-                />
+                  onClick={(e) => openLightbox(itemIndex, e)}
+                  data-testid={`gallery-item-${item.image}`}
+                  className="group relative aspect-[4/3] w-[82vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#E9E4D8] bg-white text-left shadow-sm sm:w-auto"
+                  aria-label={`Open ${item.title} in lightbox`}
+                >
+                  <img
+                    src={`/images/${item.image}.webp`}
+                    srcSet={`/images/${item.image}-sm.webp 720w, /images/${item.image}.webp 1600w`}
+                    sizes="(max-width: 639px) 82vw, (max-width: 1023px) 50vw, 33vw"
+                    width={800}
+                    height={600}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#173D32]/80 via-transparent to-transparent" />
+                  <span className="pointer-events-none absolute bottom-3.5 left-4 right-4 text-[#FAF9F4]">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#E9E4D8]">
+                      {item.category}
+                    </span>
+                    <span className="mt-0.5 block font-serif text-lg">{item.title}</span>
+                  </span>
+                  <span className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#173D32]/75 text-[#FAF9F4] opacity-90 transition-opacity group-hover:opacity-100">
+                    <Expand className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
               ))}
             </div>
-            <Link to="/gallery" className="inline-flex items-center gap-2 text-sm font-semibold text-[#A85D45] hover:text-[#914B37]">View Full Gallery <ArrowRight className="h-4 w-4" /></Link>
+            {isMobile && filtered.length > 3 && (
+              <button
+                type="button"
+                onClick={() => setMobileExpanded((value) => !value)}
+                aria-expanded={mobileExpanded}
+                className="mobile-expand-toggle mx-auto mt-4 flex min-h-11 items-center gap-2 rounded-full border border-[#173D32]/25 bg-white px-5 text-xs font-bold text-[#173D32] shadow-sm"
+              >
+                {mobileExpanded ? "Show less" : `Show ${filtered.length - 3} more`}
+                {mobileExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              </button>
+            )}
+          </>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {items.map((item, itemIndex) => (
+              <figure key={`${item.image}-${item.category}`} className="m-0">
+                <button
+                  type="button"
+                  onClick={(e) => openLightbox(itemIndex, e)}
+                  data-testid={`gallery-item-${item.image}`}
+                  className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E9E4D8] bg-white text-left shadow-sm"
+                  aria-label={`Open ${item.title} in lightbox`}
+                >
+                  <img
+                    src={`/images/${item.image}.webp`}
+                    srcSet={`/images/${item.image}-sm.webp 720w, /images/${item.image}.webp 1600w`}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                    width={800}
+                    height={600}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#173D32]/80 via-transparent to-transparent" />
+                  <span className="pointer-events-none absolute bottom-3.5 left-4 right-4 text-[#FAF9F4]">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#E9E4D8]">
+                      {item.category}
+                    </span>
+                    <span className="mt-0.5 block font-serif text-lg">{item.title}</span>
+                  </span>
+                  <span className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#173D32]/75 text-[#FAF9F4]">
+                    <Expand className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
+              </figure>
+            ))}
           </div>
         )}
+
+        <div className="mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#9AA48A]/45 bg-[#173D32] p-5 text-[#FAF9F4] sm:flex-row sm:items-center">
+          <div>
+            <p className="font-serif text-xl">Have a floor like this?</p>
+            <p className="mt-1 text-xs text-[#E9E4D8] sm:text-sm">
+              Send a photo of your stone floor on WhatsApp for a quick initial discussion.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={whatsappUrl(GENERAL_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#755B45] px-5 text-xs font-semibold text-[#FAF9F4] hover:bg-[#5E4836]"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              Send Floor Photo on WhatsApp
+            </a>
+            {preview && (
+              <Link
+                to="/gallery"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E9E4D8]/40 px-5 text-xs font-semibold text-[#FAF9F4] hover:bg-[#FAF9F4] hover:text-[#173D32]"
+              >
+                View Full Gallery <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        </div>
       </div>
-      <Lightbox items={items} index={index} setIndex={setIndex} />
+
+      <Lightbox items={items} index={index} setIndex={setIndex} onClose={closeLightbox} />
     </section>
   );
 }

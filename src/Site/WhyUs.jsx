@@ -1,60 +1,81 @@
-import { ArrowRight, Clock3, Gem, ShieldCheck, Users } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowRight, Clock3, Gem, Layers3, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BUSINESS } from "../data/site";
+import { BENEFITS, BUSINESS, MARBLE_SERVICES } from "../data/site";
 
-const FEATURES = [
-  { title: "Experienced Team", icon: Users },
-  { title: "Premium Equipment", icon: Gem },
-  { title: "Quality Materials", icon: ShieldCheck },
-  { title: "On-Time Service", icon: Clock3 },
-];
+const ICONS = [Layers3, Gem, Clock3, MessageSquare];
 
 export default function WhyUs() {
   return (
-    <section id="about" data-testid="why-us-section" className="bg-white">
-      <div className="grid lg:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.03 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
-          className="relative min-h-[340px] overflow-hidden sm:min-h-[450px] lg:min-h-[590px]"
-        >
+    <section id="about" data-testid="why-us-section" className="border-y border-[#E9E4D8] bg-white">
+      <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+        <div className="relative min-h-[300px] overflow-hidden bg-[#E9E4D8] sm:min-h-[420px] lg:min-h-[540px]">
           <img
             src="/images/lobby-gold.webp"
-            alt="Marble staircase and polished stone flooring in a grand interior"
+            srcSet="/images/lobby-gold-sm.webp 720w, /images/lobby-gold.webp 1600w"
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            width={1600}
+            height={1200}
+            alt="Illustrative polished marble staircase and lobby interior"
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+            decoding="async"
+            className="h-full w-full object-cover"
           />
-          <span className="absolute bottom-5 left-5 bg-[#252925]/85 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white">Natural stone, thoughtfully restored</span>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
-          className="flex flex-col justify-center bg-[#F5F2EC] px-5 py-12 sm:px-8 sm:py-14 lg:px-9 xl:px-10"
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85D45]">About Us</p>
-          <h2 className="mt-3 font-serif text-4xl font-semibold leading-[1.08] text-[#252925] sm:text-5xl">
-            Hyderabad’s Trusted Stone Polishing Experts
-          </h2>
-          <p className="mt-5 text-sm leading-7 text-[#454943] sm:text-base">
-            {BUSINESS.name} provides marble and stone polishing services in Hyderabad. We take care to match our approach to the stone, the surface condition, and the finish you want.
+          <span className="absolute bottom-4 left-4 rounded-full bg-[#173D32]/90 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FAF9F4]">
+            Illustrative stone interior
+          </span>
+        </div>
+
+        <div className="flex flex-col justify-center bg-[#FAF9F4] px-5 py-12 sm:px-8 sm:py-14 lg:px-10 xl:px-12">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#755B45] sm:text-xs">
+            About Us
           </p>
-          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-y border-[#D8D2C8] py-5">
-            {FEATURES.slice(0, 3).map(({ title, icon: Icon }) => (
-              <div key={title} className="flex items-center gap-2.5 text-sm text-[#454943]">
-                <Icon className="h-5 w-5 shrink-0 text-[#A85D45]" strokeWidth={1.6} />
-                <span>{title}</span>
-              </div>
-            ))}
+          <h2 className="mt-3 font-serif text-3xl leading-[1.1] text-[#262D27] sm:text-4xl lg:text-5xl">
+            {BUSINESS.name}
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-[#262D27]/85 sm:text-base">
+            Based in Shaikpet, Hyderabad, we polish, grind, clean, and restore marble, granite, Kota stone,
+            and mosaic floors across residential and commercial spaces.
+          </p>
+
+          <div className="mt-6 grid grid-cols-3 gap-2.5">
+            <div className="rounded-xl border border-[#E9E4D8] bg-white p-3 text-center">
+              <p className="text-xs font-bold text-[#173D32]">Shaikpet</p>
+              <p className="mt-0.5 text-[11px] text-[#262D27]/75">Hyderabad</p>
+            </div>
+            <div className="rounded-xl border border-[#E9E4D8] bg-white p-3 text-center">
+              <p className="text-xs font-bold text-[#173D32]">{MARBLE_SERVICES.length} Services</p>
+              <p className="mt-0.5 text-[11px] text-[#262D27]/75">Stone &amp; Floor Care</p>
+            </div>
+            <div className="rounded-xl border border-[#E9E4D8] bg-white p-3 text-center">
+              <a href={BUSINESS.phoneHref} className="text-xs font-bold text-[#173D32] hover:underline">
+                {BUSINESS.phoneDisplay}
+              </a>
+              <p className="mt-0.5 text-[11px] text-[#262D27]/75">Direct Phone</p>
+            </div>
           </div>
-          <Link to="/about" className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#A85D45] px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(168,93,69,0.2)] transition-colors hover:bg-[#914B37]">
-            Know More About Us <ArrowRight className="h-4 w-4" />
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {BENEFITS.map(({ title, text }, idx) => {
+              const Icon = ICONS[idx % ICONS.length];
+              return (
+                <div key={title} className="rounded-xl border border-[#E9E4D8] bg-white p-4">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#173D32]">
+                    <Icon className="h-4 w-4 shrink-0 text-[#755B45]" aria-hidden="true" />
+                    <span>{title}</span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#262D27]/80">{text}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          <Link
+            to="/about"
+            className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#173D32] px-6 text-sm font-semibold text-[#FAF9F4] hover:bg-[#102B23]"
+          >
+            More About Us <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

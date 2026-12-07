@@ -1,29 +1,21 @@
-import { ArrowRight, Clock3, Gem, ShieldCheck, Users } from "lucide-react";
-import { Link } from "react-router-dom";
-import { BUSINESS, BENEFITS } from "../data/site";
+import { ArrowRight, Clock3, Gem, Layers3, MessageSquare } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { BENEFITS, BUSINESS, MARBLE_SERVICES } from "../data/site";
 import Contact from "./Contact";
 import Gallery from "./Gallery";
+import LocationSection from "./LocationSection";
 import PageIntro from "./PageIntro";
-import ServiceCards from "./ServiceCards";
+import ProcessSection from "./ProcessSection";
+import ServiceExplorer from "./ServiceExplorer";
 
-const FEATURE_ICONS = [Users, Gem, ShieldCheck, Clock3];
+const FEATURE_ICONS = [Layers3, Gem, Clock3, MessageSquare];
 
 export function ServicesPage() {
   return (
     <>
       <PageIntro title="Our Services" image="tex-carrara" crumb="Services" />
-      <section className="bg-white px-5 py-12 sm:px-7 sm:py-16 lg:px-8 lg:py-20">
-        <div className="w-full">
-          <div className="mx-auto mb-9 max-w-2xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85D45]">Professional Stone Care Solutions</p>
-            <h2 className="mt-3 font-serif text-4xl font-semibold text-[#252925] sm:text-5xl">Care for every surface.</h2>
-            <p className="mt-4 text-sm leading-7 text-[#454943] sm:text-base">
-              We offer a complete range of stone polishing and restoration services to keep your spaces elegant, durable, and long-lasting.
-            </p>
-          </div>
-          <ServiceCards />
-        </div>
-      </section>
+      <ServiceExplorer showHeading />
+      <ProcessSection />
     </>
   );
 }
@@ -32,44 +24,78 @@ export function AboutPage() {
   return (
     <>
       <PageIntro title="About Us" image="lobby-gold" crumb="About Us" />
-      <section className="bg-[#F5F2EC] px-5 py-12 sm:px-7 sm:py-16 lg:px-8 lg:py-20">
-        <div className="grid w-full items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <img src="/images/hero-marble.jpg" alt="Architectural interior with polished marble flooring" loading="lazy" className="aspect-[4/3] w-full rounded-[22px] object-cover shadow-[0_20px_50px_-25px_rgba(37,41,37,0.35)]" />
+      <section className="bg-[#FAF9F4] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <img
+            src="/images/hero-marble.webp"
+            srcSet="/images/hero-marble-sm.webp 720w, /images/hero-marble.webp 1600w"
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            width={1600}
+            height={900}
+            alt="Architectural interior with polished natural marble flooring"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full rounded-2xl border border-[#E9E4D8] object-cover shadow-md"
+          />
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85D45]">About Royal Stone</p>
-            <h2 className="mt-3 font-serif text-4xl font-semibold leading-tight text-[#252925] sm:text-5xl">Stone care, with a considered touch.</h2>
-            <p className="mt-5 text-sm leading-7 text-[#454943] sm:text-base">
-              {BUSINESS.name} is a marble and stone polishing service based in Hyderabad. We are committed to careful workmanship, attention to polished surfaces, and clear communication with each customer.
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#755B45]">
+              About {BUSINESS.name}
             </p>
-            <p className="mt-4 text-sm leading-7 text-[#454943] sm:text-base">
-              From marble and granite to Kota stone, we discuss the floor’s condition and your preferred finish before recommending an approach.
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#262D27] sm:text-4xl lg:text-5xl">
+              Marble and stone polishing in Hyderabad.
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-[#262D27]/85 sm:text-base">
+              {BUSINESS.name} is based in Shaikpet, Hyderabad, Telangana. We provide marble, granite,
+              Kota stone, and mosaic floor polishing, grinding, honing, restoration, and deep floor cleaning.
             </p>
-            <Link to="/contact" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#A85D45] px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(168,93,69,0.2)] hover:bg-[#914B37]">
-              Contact Our Team <ArrowRight className="h-4 w-4" />
-            </Link>
+            <p className="mt-3 text-sm leading-7 text-[#262D27]/85 sm:text-base">
+              We inspect each floor’s stone type and surface wear before recommending the right polishing sequence and
+              sharing an estimate.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#755B45] px-6 text-sm font-semibold text-[#FAF9F4] hover:bg-[#5E4836]"
+              >
+                Request an Estimate <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/services"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#173D32] px-6 text-sm font-semibold text-[#173D32] hover:bg-[#173D32] hover:text-[#FAF9F4]"
+              >
+                Explore {MARBLE_SERVICES.length} Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-      <section className="bg-white px-5 py-12 sm:px-7 sm:py-16 lg:px-8">
-        <div className="w-full">
+
+      <section className="border-y border-[#E9E4D8] bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-[1440px]">
           <div className="mb-8 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85D45]">How We Work</p>
-            <h2 className="mt-2 font-serif text-4xl font-semibold text-[#252925] sm:text-5xl">Care in every detail.</h2>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#755B45]">How We Work</p>
+            <h2 className="mt-2 font-serif text-3xl text-[#262D27] sm:text-4xl">Care in every detail.</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {BENEFITS.map(({ title, text }, index) => {
-              const Icon = FEATURE_ICONS[index];
+              const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
               return (
-                <article key={title} className="interactive-tilt rounded-[20px] border border-[#D8D2C8] bg-[#F5F2EC] p-5 shadow-[0_10px_28px_rgba(37,41,37,0.06)]">
-                  <Icon className="h-6 w-6 text-[#A85D45]" strokeWidth={1.5} />
-                  <h3 className="mt-4 font-serif text-xl font-semibold text-[#252925]">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#454943]">{text}</p>
+                <article
+                  key={title}
+                  className="rounded-2xl border border-[#E9E4D8] bg-[#FAF9F4] p-5 shadow-sm"
+                >
+                  <Icon className="h-6 w-6 text-[#755B45]" strokeWidth={1.6} aria-hidden="true" />
+                  <h3 className="mt-4 font-serif text-xl text-[#173D32]">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#262D27]/80">{text}</p>
                 </article>
               );
             })}
           </div>
         </div>
       </section>
+
+      <ProcessSection />
+      <LocationSection />
     </>
   );
 }
@@ -77,22 +103,112 @@ export function AboutPage() {
 export function GalleryPage() {
   return (
     <>
-      <PageIntro title="Project Gallery" image="hero-corridor" crumb="Gallery" />
-      <Gallery showHeading={false} />
+      <PageIntro title="Our Work Gallery" image="hero-corridor" crumb="Our Work" />
+      <Gallery showHeading />
     </>
   );
 }
 
 export function ContactPage() {
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get("service") || "";
+
   return (
     <>
       <PageIntro title="Contact Us" image="marble-chairs" crumb="Contact" />
-      <div className="bg-[#F5F2EC] px-5 pb-0 pt-8 sm:px-7 lg:px-8">
-        <div className="mb-6">
-          <p className="text-sm text-[#454943]">Get in touch with our team for enquiries, site visits, and quotations.</p>
+      <Contact preselectedService={serviceParam} />
+      <LocationSection />
+    </>
+  );
+}
+
+export function PrivacyPolicyPage() {
+  return (
+    <>
+      <PageIntro title="Privacy Policy" crumb="Privacy Policy" />
+      <section className="bg-[#FAF9F4] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-3xl space-y-6 rounded-2xl border border-[#E9E4D8] bg-white p-6 text-sm leading-7 text-[#262D27] shadow-sm sm:p-10">
+          <h2 className="font-serif text-2xl text-[#173D32]">1. Overview</h2>
+          <p>
+            This website is operated for <strong>{BUSINESS.name}</strong> in {BUSINESS.serviceArea}. It is an
+            informational brochure and enquiry website with no backend server database, no user accounts, and no
+            server-side storage of your form inputs.
+          </p>
+
+          <h2 className="font-serif text-2xl text-[#173D32]">2. Information You Share</h2>
+          <p>
+            When you use the Stone Matcher or Contact Enquiry composer, details such as your name, mobile number,
+            optional email address, selected service, approximate floor area, and message are formatted locally in your
+            browser into a WhatsApp message link (<code>{BUSINESS.whatsappUrl}</code>). Nothing is saved to a database
+            or transmitted unless you choose to press Send inside WhatsApp, call {BUSINESS.phoneDisplay}, or email{" "}
+            <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-[#173D32] underline">
+              {BUSINESS.email}
+            </a>
+            .
+          </p>
+
+          <h2 className="font-serif text-2xl text-[#173D32]">3. Cookies, Analytics &amp; Third-Party Links</h2>
+          <p>
+            This website does not set advertising cookies or tracking pixels. Clicking external links — such as
+            WhatsApp, Google Maps, or Instagram ({BUSINESS.instagramHandle}) — takes you to
+            third-party platforms governed by their own privacy policies.
+          </p>
+
+          <h2 className="font-serif text-2xl text-[#173D32]">4. Contact for Privacy Questions</h2>
+          <p>
+            If you have any questions about how your enquiry details are handled, please contact {BUSINESS.name} at{" "}
+            <a href={BUSINESS.phoneHref} className="font-semibold text-[#173D32] underline">
+              {BUSINESS.phoneDisplay}
+            </a>{" "}
+            or{" "}
+            <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-[#173D32] underline">
+              {BUSINESS.email}
+            </a>
+            .
+          </p>
         </div>
-      </div>
-      <Contact />
+      </section>
+    </>
+  );
+}
+
+export function TermsPage() {
+  return (
+    <>
+      <PageIntro title="Terms & Conditions" crumb="Terms & Conditions" />
+      <section className="bg-[#FAF9F4] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-3xl space-y-6 rounded-2xl border border-[#E9E4D8] bg-white p-6 text-sm leading-7 text-[#262D27] shadow-sm sm:p-10">
+          <h2 className="font-serif text-2xl text-[#173D32]">1. Informational Guides &amp; Estimates</h2>
+          <p>
+            Service descriptions, finish previews, and the Stone Matcher tool on this website are provided as general
+            informational guides only. They do not diagnose stone composition or replace an in-person floor inspection.
+            Final scope, pricing, and expected finish depend on the physical condition of your stone and are confirmed
+            after inspection.
+          </p>
+
+          <h2 className="font-serif text-2xl text-[#173D32]">2. Illustrative Imagery</h2>
+          <p>
+            Stone photographs, finish previews, and before-and-after sliders on this website are illustrative concept
+            visuals showing general stone finishes. Actual results vary based on stone type, existing scratches, stains,
+            and prior treatments.
+          </p>
+
+          <h2 className="font-serif text-2xl text-[#173D32]">3. WhatsApp Enquiries</h2>
+          <p>
+            Using the enquiry composer prepares a WhatsApp message on your device; your enquiry is sent only when you
+            press Send inside WhatsApp. Scheduling and site visits in Hyderabad are subject to availability.
+          </p>
+
+          <h2 className="font-serif text-2xl text-[#173D32]">4. Business Contact</h2>
+          <p>
+            {BUSINESS.name}, {BUSINESS.fullAddress}. Phone: {BUSINESS.phoneDisplay}. Email:{" "}
+            <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-[#173D32] underline">
+              {BUSINESS.email}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
     </>
   );
 }
@@ -100,10 +216,23 @@ export function ContactPage() {
 export function NotFoundPage() {
   return (
     <>
-      <PageIntro title="Page Not Found" crumb="Not found" />
-      <section className="bg-[#F5F2EC] px-5 py-16 text-center">
-        <p className="text-[#454943]">The page you’re looking for isn’t available.</p>
-        <Link to="/" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#A85D45] px-5 text-sm font-semibold text-white hover:bg-[#914B37]">Return Home <ArrowRight className="h-4 w-4" /></Link>
+      <PageIntro title="Page Not Found" crumb="404" />
+      <section className="bg-[#FAF9F4] px-4 py-16 text-center">
+        <p className="text-base text-[#262D27]/85">The page you are looking for could not be found.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#173D32] px-6 text-sm font-semibold text-[#FAF9F4]"
+          >
+            Return Home <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            to="/services"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#173D32] px-6 text-sm font-semibold text-[#173D32]"
+          >
+            Browse Services
+          </Link>
+        </div>
       </section>
     </>
   );
